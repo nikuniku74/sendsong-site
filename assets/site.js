@@ -1,11 +1,9 @@
-/* SendSong: lingua, hero palco, screenshot, copia email. */
+/* SendSong: lingua, hero palco, demo, screenshot, copia email. */
 (function () {
   'use strict';
   var root = document.documentElement;
   root.classList.add('js');
 
-  var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  if (!reduce) root.classList.add('anim');
   var params = new URLSearchParams(location.search);
   var LANG_KEY = 'sendsong-lang';
 
@@ -19,7 +17,6 @@
 
   var lang = 'it';
   var storageOK = true;
-  var heroRedraw = null;
 
   function detectLang() {
     var q = (params.get('lang') || '').toLowerCase().slice(0, 2);
@@ -72,32 +69,73 @@
     if (save) storageOK = sset(LANG_KEY, l);
     applyLinks();
     if (typeof window.sendsongApplyCopy === 'function') window.sendsongApplyCopy(lang);
-    if (heroRedraw) heroRedraw();
     if (window.sendsongRefreshSupport) window.sendsongRefreshSupport();
     if (window.sendsongRefreshGuide) window.sendsongRefreshGuide();
   }
 
   setLang(detectLang(), !!params.get('lang'));
 
-  function playPromo() {
+  function initHero() {
     var promo = document.getElementById('promo');
-    if (!promo || reduce) return;
-    root.classList.remove('going');
-    var motions = promo.querySelectorAll('animateMotion');
-    for (var i = 0; i < motions.length; i++) {
-      try { motions[i].endElement(); } catch (e) { /* already idle */ }
+    if (!promo) return;
+    var replay = promo.querySelector('[data-promo-replay]');
+    var lastFrame = promo.querySelector('.promo-output:last-child .promo-frame');
+    var observer;
+
+    function play() {
+      if (observer) observer.disconnect();
+      promo.classList.add('is-playing');
     }
-    void promo.offsetWidth;
-    root.classList.add('going');
-    for (var j = 0; j < motions.length; j++) {
-      try { motions[j].beginElement(); } catch (e2) { /* noop */ }
-    }
+
+    lastFrame.addEventListener('animationend', function (event) {
+      if (event.animationName === 'promo-ack') promo.classList.remove('is-playing');
+    });
+    replay.addEventListener('click', play);
+    replay.hidden = false;
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) return;
+    observer = new IntersectionObserver(function (entries) {
+      if (entries[0].intersectionRatio >= 0.6) play();
+    }, { threshold: 0.6 });
+    observer.observe(promo.querySelector('.promo-diagram'));
   }
 
-  function initHero() {
-    if (!document.getElementById('promo')) return;
-    heroRedraw = playPromo;
-    playPromo();
+  function initDemo() {
+    var demo = document.getElementById('demo');
+    if (!demo) return;
+    var songs = Array.from(demo.querySelectorAll('.demo-song'));
+    var now = demo.querySelector('[data-demo-now]');
+    var next = demo.querySelector('[data-demo-next]');
+    var end = demo.querySelector('[data-demo-end]');
+
+    songs.forEach(function (song, index) {
+      song.addEventListener('click', function () {
+        if (song.getAttribute('aria-pressed') === 'true') return;
+        songs.forEach(function (item) {
+          item.setAttribute('aria-pressed', String(item === song));
+        });
+        var following = songs[index + 1];
+        now.textContent = song.textContent;
+        next.textContent = following ? following.textContent : '';
+        next.hidden = !following;
+        end.hidden = !!following;
+      });
+    });
+    demo.hidden = false;
+    document.querySelector('[data-demo-link]').hidden = false;
+  }
+
+  function initSectionMenu() {
+    var menu = document.querySelector('[data-section-menu]');
+    if (!menu) return;
+    menu.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener('click', function () { menu.open = false; });
+    });
+    menu.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
   }
 
   function initCopy() {
@@ -152,6 +190,8 @@
       else imgs[j].addEventListener('load', function () { this.classList.add('ok'); });
     }
     initHero();
+    initDemo();
+    initSectionMenu();
     initCopy();
     initSupportSearch();
     initGuideSearch();
