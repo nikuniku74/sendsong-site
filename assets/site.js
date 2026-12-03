@@ -75,6 +75,23 @@
 
   setLang(detectLang(), !!params.get('lang'));
 
+  function initStoreLinks() {
+    if (params.get('utm_source') !== 'instagram') return;
+    var play = document.querySelector('[data-store-play]');
+    if (play) {
+      var playUrl = new URL(play.href);
+      playUrl.searchParams.set('utm_source', 'instagram');
+      play.href = playUrl.href;
+    }
+
+    var apple = document.querySelector('[data-store-apple]');
+    if (apple) {
+      var appleUrl = new URL(apple.href);
+      appleUrl.searchParams.set('ct', 'sendsong_instagram');
+      apple.href = appleUrl.href;
+    }
+  }
+
   function initHero() {
     var promo = document.getElementById('promo');
     if (!promo) return;
@@ -189,6 +206,7 @@
       if (imgs[j].complete && imgs[j].naturalWidth > 0) imgs[j].classList.add('ok');
       else imgs[j].addEventListener('load', function () { this.classList.add('ok'); });
     }
+    initStoreLinks();
     initHero();
     initDemo();
     initSectionMenu();

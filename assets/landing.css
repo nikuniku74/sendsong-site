@@ -86,7 +86,8 @@ html {
 }
 
 section[id],
-#download {
+#download,
+#scalette {
   scroll-margin-top: 5.5rem;
 }
 
@@ -177,7 +178,7 @@ summary.btn {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 32px;
+  margin-top: 12px;
 }
 .store {
   display: inline-flex;

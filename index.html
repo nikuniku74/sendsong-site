@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-en="SendSong — Your live setlist on every music stand">SendSong — La scaletta live, su ogni leggio</title>
-  <meta name="description" content="SendSong collega il Master al palco: brano attuale e prossimo su ogni Monitor, spartiti PDF, Wi‑Fi o Bluetooth. Senza internet, senza account." data-en="SendSong links your Master to the stage: current and next song on every Monitor, PDF charts, Wi‑Fi or Bluetooth. No internet, no account.">
+  <meta name="description" content="Crea scalette e apri testi e spartiti PDF sul tuo dispositivo. Se suoni con altri, sincronizza i leggii via Wi‑Fi locale o Bluetooth. Prova Pro 14 giorni senza carta." data-en="Build setlists and open PDF lyrics and charts on your device. If you play with others, sync your music stands over local Wi‑Fi or Bluetooth. Try Pro for 14 days with no card required.">
   <meta name="theme-color" content="#07080C">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nikuniku74.github.io/sendsong-site/">
@@ -16,10 +16,10 @@
   <link rel="icon" type="image/png" href="assets/img/icon-180.png">
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5" type="text/css">
-  <link rel="stylesheet" href="assets/landing.css?v=13">
+  <link rel="stylesheet" href="assets/landing.css?v=14">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <script src="assets/i18n.js?v=12"></script>
-  <script src="assets/site.js?v=15"></script>
+  <script src="assets/i18n.js?v=13"></script>
+  <script src="assets/site.js?v=16"></script>
 </head>
 <body class="bg-base-100 text-base-content antialiased">
   <a class="skip btn btn-primary btn-sm" href="#main" data-i18n="skip">Salta al contenuto</a>
@@ -65,11 +65,31 @@
       <div class="hero-content w-full max-w-7xl items-center px-5 py-12 lg:px-8 lg:py-14">
         <div class="grid w-full items-center gap-12 lg:grid-cols-2 lg:gap-8">
           <div class="max-w-xl">
-            <h1 id="claim" class="text-[2.65rem] font-extrabold leading-[0.92] tracking-[-0.03em] text-balance sm:text-6xl lg:text-[4.5rem]" data-i18n="hero.title" data-i18n-html>Tu scegli il brano. <span class="text-primary">Il palco lo vede.</span></h1>
-            <p class="mt-6 max-w-[68ch] text-lg leading-relaxed text-base-content/80" data-i18n="hero.sub" data-i18n-html><strong class="text-base-content">Monitor gratis per tutta la band</strong> — titoli, brano attuale, prossimo e scaletta senza limiti. Un telefono o tablet fa da Master: scegli il brano e ogni leggio si aggiorna via Wi‑Fi locale o Bluetooth. Niente account, niente cloud.</p>
+            <h1 id="claim" class="text-[2.65rem] font-extrabold leading-[0.92] tracking-[-0.03em] text-balance sm:text-6xl lg:text-[4.5rem]" data-i18n="hero.title" data-i18n-html>La tua scaletta, <span class="text-primary">pronta per il live.</span></h1>
+            <ul class="mt-6 grid gap-2 sm:grid-cols-2 sm:gap-3">
+              <li>
+                <a class="btn btn-outline h-full min-h-11 w-full flex-col items-start gap-0 border-base-300 p-3 text-left whitespace-normal" href="#scalette">
+                  <span class="flex w-full items-center justify-between gap-2 text-lg/6">
+                    <span data-i18n="hero.solo.title">Suono da solo</span>
+                    <svg class="icon size-4" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                  </span>
+                  <span class="text-base/5 font-normal" data-i18n="hero.solo.body">Scalette, testi e spartiti PDF sul mio dispositivo.</span>
+                </a>
+              </li>
+              <li>
+                <a class="btn btn-outline h-full min-h-11 w-full flex-col items-start gap-0 border-base-300 p-3 text-left whitespace-normal" href="#funziona">
+                  <span class="flex w-full items-center justify-between gap-2 text-lg/6">
+                    <span data-i18n="hero.group.title">Suono con altri</span>
+                    <svg class="icon size-4" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                  </span>
+                  <span class="text-base/5 font-normal" data-i18n="hero.group.body">Aggiorno tutti i leggii con un tocco, anche senza internet.</span>
+                </a>
+              </li>
+            </ul>
+            <p class="mt-6 text-lg font-bold" data-i18n="hero.trial">Prova Pro 14 giorni, senza carta.</p>
             <div id="download" class="stores">
-              <a class="store" href="https://apps.apple.com/app/id6830770050" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small data-i18n="store.apple">Scarica su</small><b>App Store</b></span></a>
-              <a class="store" href="https://play.google.com/store/apps/details?id=it.steniku.sendsong" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00A0FF" d="M3.6 2.3 13.3 12 3.6 21.7c-.4-.3-.6-.8-.6-1.4V3.7c0-.6.2-1.1.6-1.4z"/><path fill="#00E27A" d="M3.6 2.3c.4-.3 1-.4 1.6-.1l11.1 6.8-3 3z"/><path fill="#FF3A44" d="M3.6 21.7c.4.3 1 .4 1.6.1l11.1-6.8-3-3z"/><path fill="#FFD400" d="m16.3 9 3.9 2.3c.9.5.9 1.9 0 2.4L16.3 15l-3-3z"/></svg><span><small data-i18n="store.play">Disponibile su</small><b>Google Play</b></span></a>
+              <a class="store" data-store-apple href="https://apps.apple.com/app/apple-store/id6830770050?pt=549847&amp;ct=sendsong_website&amp;mt=8" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small data-i18n="store.apple">Scarica su</small><b>App Store</b></span></a>
+              <a class="store" data-store-play href="https://play.google.com/store/apps/details?id=it.steniku.sendsong&amp;utm_source=website&amp;utm_campaign=sendsong_organico" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00A0FF" d="M3.6 2.3 13.3 12 3.6 21.7c-.4-.3-.6-.8-.6-1.4V3.7c0-.6.2-1.1.6-1.4z"/><path fill="#00E27A" d="M3.6 2.3c.4-.3 1-.4 1.6-.1l11.1 6.8-3 3z"/><path fill="#FF3A44" d="M3.6 21.7c.4.3 1 .4 1.6.1l11.1-6.8-3-3z"/><path fill="#FFD400" d="m16.3 9 3.9 2.3c.9.5.9 1.9 0 2.4L16.3 15l-3-3z"/></svg><span><small data-i18n="store.play">Disponibile su</small><b>Google Play</b></span></a>
             </div>
             <a class="btn btn-outline demo-link mt-4" href="#demo" data-demo-link data-i18n="demo.cta" hidden>Prova la demo</a>
           </div>
@@ -254,9 +274,9 @@
             <h3 class="flex items-center gap-3 text-xl font-bold"><svg class="icon text-primary" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/></svg><span data-i18n="f4.title">Chiaro / scuro</span></h3>
             <p class="mt-2 max-w-[68ch] text-base-content/75" data-i18n="f4.body">Modalità palco scura o chiara sul Monitor, alta leggibilità a distanza.</p>
           </li>
-          <li class="border-b border-base-300 py-5">
+          <li id="scalette" class="border-b border-base-300 py-5" tabindex="-1">
             <h3 class="flex items-center gap-3 text-xl font-bold"><svg class="icon text-primary" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg><span data-i18n="f5.title">Playlist</span></h3>
-            <p class="mt-2 max-w-[68ch] text-base-content/75" data-i18n="f5.body">Salva, riordina, condividi ai Monitor collegati, esporta in PDF. Con Pro, Crea scaletta ordina solo i brani del repertorio, in base a energia, momento e durata che hai inserito.</p>
+            <p class="mt-2 max-w-[68ch] text-base-content/75" data-i18n="f5.body">Salva e riordina i brani della serata, apri i tuoi testi e spartiti PDF dal Master ed esporta la scaletta in PDF. Se suoni con altri, condividila con i Monitor collegati. Con Pro, Crea scaletta ordina solo i brani del repertorio, in base a energia, momento e durata che hai inserito.</p>
           </li>
           <li class="border-b border-base-300 py-5">
             <h3 class="flex items-center gap-3 text-xl font-bold"><svg class="icon text-primary" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 8-8 8s-8-3-8-8V7z"/></svg><span data-i18n="f6.title">Codice Master</span></h3>
